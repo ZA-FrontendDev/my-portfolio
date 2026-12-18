@@ -7,30 +7,22 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 const projectsData = [
   {
     id: 1,
-    title: "DiabMart Ecommerce App",
-    category: "E-COMMERCE & RETAIL",
-    highlightText: "Complete scalable mobile shopping experience",
+    title: "ExplorePak Trip Planner",
+    category: "TRAVEL & BOOKING",
     statusType: "live",
-    statusText: "Live on Play / App Stores",
+    statusText: "Live Website",
     description:
-      "A full-stack Next.js + Convex trip-booking platform for northern Pakistan, featuring an interactive itinerary builder, customizable hotel/vehicle selection, and a full admin dashboard for managing packages and bookings.",
-    image: "/images/projects/6.png",
-    tag: ["All", "Mobile"],
+      "A trip-planning and booking platform for northern Pakistan with customizable itineraries, hotel and vehicle selection, and an admin dashboard to manage packages, bookings, stays, and transport.",
+    image: "/images/projects/explorepak.png",
+    tag: ["All", "Web"],
     gitUrl: "https://github.com/ZA-FrontendDev",
-    previewUrl:
-      "https://drive.google.com/file/d/1nJCeZRse3yJcQN4kjFyHjQtqII9vQgEc/view?usp=sharing",
-    technologies: [
-      { name: "React Native" },
-      { name: "JavaScript" },
-      { name: "CSS" },
-      { name: "+1" },
-    ],
+    previewUrl: "https://explore-pak.vercel.app",
+    technologies: [{ name: "Next.js" }, { name: "React" }, { name: "Convex" }],
   },
   {
     id: 2,
     title: "DiabMart Ecommerce App",
     category: "E-COMMERCE & RETAIL",
-    highlightText: "Complete scalable mobile shopping experience",
     statusType: "live",
     statusText: "Live on Play / App Stores",
     description:
@@ -51,7 +43,6 @@ const projectsData = [
     id: 3,
     title: "React Native Recipe App",
     category: "Recipe & Meal",
-    highlightText: "Complete scalable mobile Recipe experience",
     description:
       "A full-stack recipe and meal planning application that allows users to discover, create, and manage delicious recipes with ease. Browse recipes by category, ingredients, cuisine, or dietary preferences, and save your favorite meals for quick access. Users can view detailed cooking instructions, ingredient lists, nutritional information, and recipe images. The application features a robust backend built with Node.js and PostgreSQL for secure data management and seamless API integration, while the React Native frontend delivers a smooth and responsive experience across mobile devices.",
     image: "/images/projects/8.png",
