@@ -9,7 +9,7 @@ const variants = {
 
 const TabButton = ({ active, selectTab, children }) => {
   return (
-    <button onClick={selectTab} className="relative">
+    <button aria-pressed={active} onClick={selectTab} className="relative">
       <p
         className={`relative z-10 px-4 py-2 text-sm font-medium rounded-full transition-colors duration-300 ${
           active ? "text-white" : "text-[#ADB7BE] hover:text-white"

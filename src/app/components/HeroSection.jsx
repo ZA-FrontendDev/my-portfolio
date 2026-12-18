@@ -2,7 +2,7 @@
 import React from "react";
 import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import {
   ArrowDownTrayIcon,
@@ -10,6 +10,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 const HeroSection = () => {
+  const reduceMotion = useReducedMotion();
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -28,8 +29,9 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
-      <div className="container mx-auto px-6 sm:px-10 lg:px-16 xl:px-24 max-w-[1400px] w-full">
+    <section className="hero-section relative overflow-hidden">
+      <div className="container mx-auto px-6 sm:px-10 lg:px-16 xl:px-24 max-w-[1280px] w-full">
+        <div className="hero-grid" aria-hidden="true" />
         {/* Decorative blurred blobs */}
         <div className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 bg-pink-custom/20 rounded-full blur-3xl animate-blob" />
         <div className="pointer-events-none absolute top-40 -right-20 w-72 h-72 bg-purple-custom/20 rounded-full blur-3xl animate-blob animation-delay-2000" />
@@ -38,11 +40,11 @@ const HeroSection = () => {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="relative grid grid-cols-1 sm:grid-cols-12 gap-8 items-center"
+          className="hero-layout relative grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center"
         >
-          <div className="col-span-8 place-self-center text-center sm:text-left">
+          <div className="hero-copy min-w-0 lg:col-span-7 text-center lg:text-left">
             <motion.div variants={itemVariants}>
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-gray-300 backdrop-blur">
+              <span className="availability-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-gray-300 backdrop-blur">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -53,34 +55,38 @@ const HeroSection = () => {
 
             <motion.h1
               variants={itemVariants}
-              className="text-white mt-6 mb-4 text-3xl sm:text-3xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-balance"
+              className="hero-title text-white mt-8 mb-6 font-semibold tracking-tight"
             >
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-pink-custom via-purple-custom to-pink-custom animate-gradient">
+              <span className="hero-greeting block text-transparent bg-clip-text bg-gradient-to-r from-pink-custom via-purple-custom to-pink-custom animate-gradient">
                 Hello, I&apos;m
               </span>
-              <span className="block mt-2 min-h-[1.1em]">
-                <TypeAnimation
-                  sequence={[
-                    "Muhammad Zain Ahsan",
-                    2000,
-                    "Mobile App Developer",
-                    1000,
-                    "Frontend Developer",
-                    1000,
-                    "Freelancer",
-                    1000,
-                  ]}
-                  wrapper="span"
-                  speed={50}
-                  repeat={Infinity}
-                  className="text-white"
-                />
+              <span className="hero-name block mt-3">
+                {reduceMotion ? (
+                  <span>Muhammad Zain Ahsan</span>
+                ) : (
+                  <TypeAnimation
+                    sequence={[
+                      "Muhammad Zain Ahsan",
+                      2000,
+                      "Mobile App Developer",
+                      1000,
+                      "Frontend Developer",
+                      1000,
+                      "Freelancer",
+                      1000,
+                    ]}
+                    wrapper="span"
+                    speed={50}
+                    repeat={Infinity}
+                    className="text-white"
+                  />
+                )}
               </span>
             </motion.h1>
 
             <motion.p
               variants={itemVariants}
-              className="text-[#ADB7BE] text-base sm:text-lg mb-8 max-w-2xl mx-auto sm:mx-0 leading-relaxed"
+              className="text-[#ADB7BE] text-base sm:text-lg mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed"
             >
               I build responsive, scalable, and visually engaging interfaces
               with React & React Native, focused on clean UI/UX and seamless API
@@ -89,30 +95,30 @@ const HeroSection = () => {
 
             <motion.div
               variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 items-center sm:items-start justify-center sm:justify-start"
+              className="flex flex-col sm:flex-row gap-4 items-center lg:items-start justify-center lg:justify-start"
             >
               <Link
                 href="/#contact"
-                className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-pink-custom to-purple-custom shadow-lg shadow-pink-custom/30 hover:shadow-pink-custom/50 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 w-full sm:w-auto overflow-hidden"
+                className="hero-primary group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-pink-custom to-purple-custom shadow-lg shadow-pink-custom/30 hover:shadow-pink-custom/50 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 w-full sm:w-auto overflow-hidden"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-purple-custom to-pink-custom opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <PaperAirplaneIcon className="relative w-5 h-5 -rotate-12 group-hover:rotate-0 transition-transform" />
                 <span className="relative">Hire Me</span>
               </Link>
 
-              <Link
-                href="/images/zain_resume.docx"
-                download="Muhammad_Zain_Ahsan_CV.docx"
-                className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white border border-white/15 bg-white/[0.03] backdrop-blur-md hover:bg-white/[0.08] hover:border-white/30 transition-all duration-300 w-full sm:w-auto"
+              <a
+                href="/images/zain_CV.pdf"
+                download="Muhammad_Zain_Ahsan_CV.pdf"
+                className="hero-secondary group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white border border-white/15 bg-white/[0.03] backdrop-blur-md hover:bg-white/[0.08] hover:border-white/30 transition-all duration-300 w-full sm:w-auto"
               >
                 <ArrowDownTrayIcon className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
                 <span>Download CV</span>
-              </Link>
+              </a>
             </motion.div>
 
             <motion.div
               variants={itemVariants}
-              className="mt-10 flex items-center gap-5 justify-center sm:justify-start text-gray-400"
+              className="mt-10 flex items-center gap-5 justify-center lg:justify-start text-gray-400"
             >
               <div className="h-px w-12 bg-gradient-to-r from-transparent to-white/30" />
               <Link
@@ -142,34 +148,55 @@ const HeroSection = () => {
 
           <motion.div
             variants={itemVariants}
-            className="col-span-4 place-self-center mt-6 lg:mt-0 flex justify-center"
+            className="hero-visual min-w-0 lg:col-span-5 place-self-center flex justify-center"
           >
-            <div className="relative">
+            <div className="portrait-stage">
+              <div
+                className="portrait-orbit portrait-orbit-one"
+                aria-hidden="true"
+              />
+              <div
+                className="portrait-orbit portrait-orbit-two"
+                aria-hidden="true"
+              />
+              <span
+                className="portrait-symbol portrait-symbol-open"
+                aria-hidden="true"
+              >
+                &lt;
+              </span>
+              <span
+                className="portrait-symbol portrait-symbol-close"
+                aria-hidden="true"
+              >
+                /&gt;
+              </span>
               {/* Glow rings */}
-              <div className="absolute -inset-4 bg-gradient-to-br from-pink-custom to-purple-custom rounded-full blur-2xl opacity-40 animate-glow" />
-              <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-pink-custom via-purple-custom to-pink-custom animate-gradient opacity-90" />
-              <div className="relative p-1 rounded-full">
+              <div className="portrait-glow" />
+              <div className="portrait-frame" />
+              <div className="portrait-image-wrap">
                 <Image
                   src="/images/mine.jpeg"
                   alt="Zain Ahsan"
-                  width={300}
-                  height={300}
-                  className="relative rounded-full ring-4 ring-[#0a0a0f] object-cover w-48 h-48 sm:w-60 sm:h-60 lg:w-72 lg:h-72 animate-float"
+                  width={480}
+                  height={560}
+                  className="portrait-image"
+                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 360px, 76vw"
                   priority
                 />
               </div>
 
               {/* Floating badge */}
               <motion.div
-                animate={{ y: [0, -10, 0] }}
+                animate={reduceMotion ? {} : { y: [0, -10, 0] }}
                 transition={{
                   duration: 4,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute -bottom-2 -right-2 sm:bottom-2 sm:right-0 px-3 py-1.5 rounded-full bg-[#0a0a0f]/80 backdrop-blur border border-pink-custom/40 text-xs font-medium text-white shadow-xl"
+                className="portrait-badge absolute px-3 py-1.5 rounded-full bg-[#0a0a0f]/80 backdrop-blur border border-pink-custom/40 text-xs font-medium text-white shadow-xl"
               >
-                <span className="text-pink-custom">●</span> MERN Stack
+                <span className="text-pink-custom">●</span> Frontend Developer
               </motion.div>
             </div>
           </motion.div>
@@ -184,7 +211,7 @@ const HeroSection = () => {
         >
           <span className="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
           <motion.div
-            animate={{ y: [0, 8, 0] }}
+            animate={reduceMotion ? {} : { y: [0, 8, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             className="w-5 h-8 border border-gray-500/60 rounded-full flex items-start justify-center p-1"
           >

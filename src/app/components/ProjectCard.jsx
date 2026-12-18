@@ -24,14 +24,14 @@ const ProjectCard = ({
     <motion.div
       whileHover={{ y: -8 }}
       transition={{ type: "spring", stiffness: 250, damping: 22 }}
-      className="group relative bg-[#13131a] border border-white/10 rounded-2xl overflow-hidden flex flex-col h-full hover:border-pink-custom/40 transition-colors duration-500"
+      className="project-card group relative bg-[#13131a] border border-white/10 rounded-2xl overflow-hidden flex flex-col h-full hover:border-pink-custom/40 transition-colors duration-500"
     >
       {/* Gradient border glow on hover */}
       <div className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-pink-custom/30 via-transparent to-purple-custom/30 blur-sm" />
 
       {/* Top Image Section */}
       <div
-        className="relative h-52 md:h-60 w-full overflow-hidden"
+        className="project-image relative h-52 md:h-60 w-full overflow-hidden"
         style={{
           background: `url(${imgUrl})`,
           backgroundSize: "cover",
@@ -63,14 +63,14 @@ const ProjectCard = ({
         )}
 
         {/* Hover Overlay with Git and Preview links */}
-        <div className="absolute inset-0 bg-[#0a0a0f]/80 backdrop-blur-sm hidden group-hover:flex items-center justify-center gap-3 z-10 transition-opacity duration-500">
+        <div className="project-actions absolute inset-0 flex items-end justify-end gap-2 p-4 z-10 transition-all duration-300">
           {!gitDisabled && (
             <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
               <Link
                 href={gitUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center h-12 w-12 border-2 rounded-full border-white/30 hover:border-white hover:bg-white/10 text-white/80 hover:text-white transition-all"
+                className="flex items-center justify-center h-11 w-11 border rounded-full border-white/25 bg-[#0a0a0f]/85 backdrop-blur-md hover:border-pink-custom hover:bg-pink-custom/80 text-white transition-all"
                 aria-label="View source code"
               >
                 <CodeBracketIcon className="h-5 w-5" />
@@ -83,7 +83,7 @@ const ProjectCard = ({
                 href={previewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center h-12 w-12 border-2 rounded-full border-white/30 hover:border-white hover:bg-white/10 text-white/80 hover:text-white transition-all"
+                className="flex items-center justify-center h-11 w-11 border rounded-full border-white/25 bg-[#0a0a0f]/85 backdrop-blur-md hover:border-pink-custom hover:bg-pink-custom/80 text-white transition-all"
                 aria-label="Live preview"
               >
                 <EyeIcon className="h-5 w-5" />
@@ -94,7 +94,7 @@ const ProjectCard = ({
       </div>
 
       {/* Content Section */}
-      <div className="relative text-white p-6 flex flex-col flex-grow">
+      <div className="project-body relative text-white p-6 flex flex-col flex-grow">
         {category && (
           <div className="mb-4">
             <span className="text-[11px] font-bold tracking-[0.15em] text-purple-300 bg-gradient-to-r from-purple-500/15 to-pink-500/15 border border-purple-500/30 px-3 py-1 rounded-full uppercase">

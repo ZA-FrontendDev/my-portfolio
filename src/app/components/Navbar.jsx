@@ -68,7 +68,7 @@ const Navbar = () => {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`portfolio-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-[#0a0a0f]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
           : "bg-transparent border-b border-transparent"
@@ -91,8 +91,11 @@ const Navbar = () => {
         <div className="mobile-menu block md:hidden">
           <button
             onClick={() => setNavbarOpen(!navbarOpen)}
+            onKeyDown={(event) => { if (event.key === "Escape") setNavbarOpen(false); }}
             className="flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 text-slate-200 hover:text-white hover:border-white/40 transition-all bg-white/5 backdrop-blur"
             aria-label="Toggle menu"
+            aria-expanded={navbarOpen}
+            aria-controls="mobile-navigation"
           >
             <AnimatePresence mode="wait" initial={false}>
               {navbarOpen ? (

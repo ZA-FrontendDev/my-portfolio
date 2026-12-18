@@ -13,6 +13,27 @@ const projectsData = [
     statusType: "live",
     statusText: "Live on Play / App Stores",
     description:
+      "A full-stack Next.js + Convex trip-booking platform for northern Pakistan, featuring an interactive itinerary builder, customizable hotel/vehicle selection, and a full admin dashboard for managing packages and bookings.",
+    image: "/images/projects/6.png",
+    tag: ["All", "Mobile"],
+    gitUrl: "https://github.com/ZA-FrontendDev",
+    previewUrl:
+      "https://drive.google.com/file/d/1nJCeZRse3yJcQN4kjFyHjQtqII9vQgEc/view?usp=sharing",
+    technologies: [
+      { name: "React Native" },
+      { name: "JavaScript" },
+      { name: "CSS" },
+      { name: "+1" },
+    ],
+  },
+  {
+    id: 2,
+    title: "DiabMart Ecommerce App",
+    category: "E-COMMERCE & RETAIL",
+    highlightText: "Complete scalable mobile shopping experience",
+    statusType: "live",
+    statusText: "Live on Play / App Stores",
+    description:
       "Developed a full-featured eCommerce mobile application using React Native, where I built the complete UI and integrated RESTful APIs for dynamic product listings...",
     image: "/images/projects/6.png",
     tag: ["All", "Mobile"],
@@ -27,7 +48,7 @@ const projectsData = [
     ],
   },
   {
-    id: 1,
+    id: 3,
     title: "React Native Recipe App",
     category: "Recipe & Meal",
     highlightText: "Complete scalable mobile Recipe experience",
@@ -46,7 +67,7 @@ const projectsData = [
     ],
   },
   {
-    id: 2,
+    id: 4,
     title: "React Q9 labs AI Dashboard",
     description:
       "Developed an AI-powered calling platform for sales and customer support using React and TypeScript. I designed and implemented the complete frontend UI, including agent management dashboards, prompt configuration screens, and workflow interfaces for handling AI-driven conversations. The interface was built with a focus on clean architecture, reusable components, and responsive design to ensure scalability and a smooth user experience.",
@@ -62,7 +83,7 @@ const projectsData = [
     ],
   },
   {
-    id: 3,
+    id: 5,
     title: "React Native Job Funda App",
     description:
       "A user-friendly app designed to simplify the job search process.Browse jobs across various industries and locations. Advanced filters for job type, location with a powerful search bar to find the perfect match quickly. View detailed job descriptions, qualifications, and about company.",
@@ -82,7 +103,7 @@ const projectsData = [
     ],
   },
   {
-    id: 4,
+    id: 6,
     title: "Tuition Highway LMS App",
     description:
       "This LMS application is developed using React Native and is designed to simplify the educational experience for students and teachers.Integrated Jitsi Meet for seamless video conferencing and online classes, enabling real-time interaction between students and teachers.",
@@ -108,7 +129,7 @@ const projectsData = [
     ],
   },
   {
-    id: 5,
+    id: 7,
     title: "React Car Showcase App",
     description:
       "A modern web application for exploring cars displays a wide range of cars fetched dynamically using APIs.Filter cars by make, model, year, and price to find your ideal vehicle.Explore car specifications, features, and images in detail.Its responsive web application using React , Next and Tailwind CSS.",
@@ -135,7 +156,7 @@ const projectsData = [
     ],
   },
   {
-    id: 6,
+    id: 8,
     title: "React Gym Fitness Website",
     description:
       "A modern fitness and gym web application designed to help users achieve their health and wellness goals. Explore professional training programs, workout plans, fitness classes, and expert coaching services. Discover gym facilities, membership packages, success stories, and fitness resources in one place. Built with a responsive and engaging user interface using React, and Tailwind CSS for a seamless experience across all devices.",
@@ -159,7 +180,7 @@ const projectsData = [
     ],
   },
   {
-    id: 7,
+    id: 9,
     title: "Next JS Invoice Generator App",
     description:
       "A web application designed for creating and managing invoices efficiently.Generate professional invoices with customizable fields.View and manage a list of created invoices for easy tracking.Users stay logged in securely using local storage for session persistence.",
@@ -245,7 +266,7 @@ const ProjectsSection = () => {
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, index) => (
             <motion.li
-              key={`${project.title}-${tag}`}
+              key={project.id}
               layout
               initial={{ opacity: 0, y: 50, scale: 0.95 }}
               animate={

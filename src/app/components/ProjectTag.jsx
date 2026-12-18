@@ -6,6 +6,7 @@ const ProjectTag = ({ name, onClick, isSelected }) => {
   return (
     <button
       onClick={() => onClick(name)}
+      aria-pressed={isSelected}
       className={`relative px-5 py-2 text-sm sm:text-base font-medium rounded-full transition-colors duration-300 ${
         isSelected ? "text-white" : "text-[#ADB7BE] hover:text-white"
       }`}

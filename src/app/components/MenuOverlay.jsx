@@ -24,6 +24,8 @@ const MenuOverlay = ({ links, setNavbarOpen }) => {
       animate={{ opacity: 1, height: "auto" }}
       exit={{ opacity: 0, height: 0 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      id="mobile-navigation"
+      onKeyDown={(event) => { if (event.key === "Escape") setNavbarOpen(false); }}
       className="md:hidden overflow-hidden bg-[#0a0a0f]/95 backdrop-blur-xl border-t border-white/10"
     >
       <ul className="flex flex-col items-stretch py-4 px-6 gap-1">
