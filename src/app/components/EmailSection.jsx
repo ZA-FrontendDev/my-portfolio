@@ -53,7 +53,7 @@ const EmailSection = () => {
   };
 
   const inputClasses =
-    "w-full bg-white/[0.03] border border-white/10 placeholder-[#6b7280] text-gray-100 text-sm rounded-xl block w-full p-3.5 transition-all duration-300 focus:outline-none focus:border-pink-custom/60 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(218,43,124,0.1)] hover:border-white/20";
+    "w-full bg-white/[0.03] border border-white/10 placeholder-[#6b7280] text-gray-100 text-sm rounded-xl block w-full p-3.5 transition-all duration-300 focus:outline-none focus:border-accent/60 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(94,234,212,0.12)] hover:border-white/20";
 
   return (
     <section
@@ -61,9 +61,6 @@ const EmailSection = () => {
       ref={sectionRef}
       className="relative py-20 md:py-28 scroll-mt-24"
     >
-      <div className="pointer-events-none absolute -top-20 right-0 w-72 h-72 bg-pink-custom/10 rounded-full blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 left-0 w-72 h-72 bg-purple-custom/10 rounded-full blur-3xl" />
-
       <div className="relative grid md:grid-cols-2 gap-10 lg:gap-16">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -72,8 +69,8 @@ const EmailSection = () => {
           className="z-10"
         >
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-pink-custom font-mono text-sm">04.</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-custom to-purple-custom">
+            <span className="text-accent font-mono text-sm">04.</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-soft">
               Get in Touch
             </h2>
           </div>
@@ -92,7 +89,7 @@ const EmailSection = () => {
                 href="https://github.com/ZA-FrontendDev"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/[0.03] border border-white/10 hover:border-pink-custom/50 hover:bg-pink-custom/10 transition-all"
+                className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/[0.03] border border-white/10 hover:border-accent/50 hover:bg-accent/10 transition-all"
                 aria-label="GitHub"
               >
                 <Image src={GithubIcon} alt="Github" className="w-5 h-5" />
@@ -103,7 +100,7 @@ const EmailSection = () => {
                 href="https://linkedin.com/in/za-mern"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/[0.03] border border-white/10 hover:border-purple-custom/50 hover:bg-purple-custom/10 transition-all"
+                className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/[0.03] border border-white/10 hover:border-accent-soft/50 hover:bg-accent-soft/10 transition-all"
                 aria-label="LinkedIn"
               >
                 <Image src={LinkedinIcon} alt="LinkedIn" className="w-5 h-5" />
@@ -215,9 +212,9 @@ const EmailSection = () => {
                 disabled={isSending}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-pink-custom to-purple-custom shadow-lg shadow-pink-custom/30 hover:shadow-pink-custom/50 disabled:opacity-70 transition-all mt-2 overflow-hidden group"
+                className="relative inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-accent to-accent-soft shadow-lg shadow-accent/30 hover:shadow-accent/50 disabled:opacity-70 transition-all mt-2 overflow-hidden group"
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-purple-custom to-pink-custom opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <span className="absolute inset-0 bg-gradient-to-r from-accent-soft to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 {isSending ? (
                   <span className="relative flex items-center gap-2">
                     <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

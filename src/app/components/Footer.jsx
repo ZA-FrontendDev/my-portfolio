@@ -11,9 +11,9 @@ const Footer = () => {
   return (
     <footer
       ref={ref}
-      className="footer relative border-t border-white/10 bg-[#0a0a0f]/60 backdrop-blur-md text-white"
+      className="footer relative border-t border-white/10 bg-[#0b1114]/60 backdrop-blur-md text-white"
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-pink-custom/40 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
       <div className="container mx-auto max-w-7xl px-6 sm:px-10 lg:px-12 py-10 flex flex-col items-center gap-4">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -21,11 +21,11 @@ const Footer = () => {
           transition={{ duration: 0.6 }}
           className="flex items-center gap-2"
         >
-          <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-pink-custom to-purple-custom font-extrabold text-white text-sm">
+          <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent-soft font-extrabold text-[#0b1114] text-sm">
             Z
           </span>
           <span className="font-semibold text-white tracking-tight">
-            Zain<span className="text-pink-custom">.</span>
+            Zain<span className="text-accent">.</span>
           </span>
         </motion.div>
 
@@ -36,8 +36,8 @@ const Footer = () => {
           className="text-gray-500 text-sm text-center"
         >
           © 2024. All rights reserved. Made with{" "}
-          <span className="text-pink-custom animate-pulse">❤</span> by{" "}
-          <span className="bg-gradient-to-r from-pink-custom to-purple-custom bg-clip-text text-transparent font-semibold">
+          <span className="text-accent animate-pulse">❤</span> by{" "}
+          <span className="bg-gradient-to-r from-accent to-accent-soft bg-clip-text text-transparent font-semibold">
             Zain Ahsan
           </span>
         </motion.p>
@@ -52,7 +52,7 @@ const Footer = () => {
             href="https://github.com/ZA-FrontendDev"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-pink-custom transition-colors"
+            className="hover:text-accent transition-colors"
           >
             GitHub
           </Link>
@@ -61,7 +61,7 @@ const Footer = () => {
             href="https://linkedin.com/in/za-mern"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-purple-custom transition-colors"
+            className="hover:text-accent-soft transition-colors"
           >
             LinkedIn
           </Link>

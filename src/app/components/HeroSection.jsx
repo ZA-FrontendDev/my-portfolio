@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import { TypeAnimation } from "react-type-animation";
+import HeroRoles from "./HeroRoles";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import {
@@ -32,9 +32,6 @@ const HeroSection = () => {
     <section className="hero-section relative overflow-hidden">
       <div className="container mx-auto px-6 sm:px-10 lg:px-16 xl:px-24 max-w-[1280px] w-full">
         <div className="hero-grid" aria-hidden="true" />
-        {/* Decorative blurred blobs */}
-        <div className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 bg-pink-custom/20 rounded-full blur-3xl animate-blob" />
-        <div className="pointer-events-none absolute top-40 -right-20 w-72 h-72 bg-purple-custom/20 rounded-full blur-3xl animate-blob animation-delay-2000" />
 
         <motion.div
           variants={containerVariants}
@@ -57,31 +54,11 @@ const HeroSection = () => {
               variants={itemVariants}
               className="hero-title text-white mt-8 mb-6 font-semibold tracking-tight"
             >
-              <span className="hero-greeting block text-transparent bg-clip-text bg-gradient-to-r from-pink-custom via-purple-custom to-pink-custom animate-gradient">
+              <span className="hero-greeting block">
                 Hello, I&apos;m
               </span>
-              <span className="hero-name block mt-3">
-                {reduceMotion ? (
-                  <span>Muhammad Zain Ahsan</span>
-                ) : (
-                  <TypeAnimation
-                    sequence={[
-                      "Muhammad Zain Ahsan",
-                      2000,
-                      "Mobile App Developer",
-                      1000,
-                      "Frontend Developer",
-                      1000,
-                      "Freelancer",
-                      1000,
-                    ]}
-                    wrapper="span"
-                    speed={50}
-                    repeat={Infinity}
-                    className="text-white"
-                  />
-                )}
-              </span>
+              <span className="hero-name block mt-3">Muhammad Zain Ahsan</span>
+              <HeroRoles />
             </motion.h1>
 
             <motion.p
@@ -99,9 +76,9 @@ const HeroSection = () => {
             >
               <Link
                 href="/#contact"
-                className="hero-primary group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-pink-custom to-purple-custom shadow-lg shadow-pink-custom/30 hover:shadow-pink-custom/50 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 w-full sm:w-auto overflow-hidden"
+                className="hero-primary group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-accent to-accent-soft shadow-lg shadow-accent/30 hover:shadow-accent/50 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 w-full sm:w-auto overflow-hidden"
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-purple-custom to-pink-custom opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <span className="absolute inset-0 bg-gradient-to-r from-accent-soft to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <PaperAirplaneIcon className="relative w-5 h-5 -rotate-12 group-hover:rotate-0 transition-transform" />
                 <span className="relative">Hire Me</span>
               </Link>
@@ -172,7 +149,6 @@ const HeroSection = () => {
                 /&gt;
               </span>
               {/* Glow rings */}
-              <div className="portrait-glow" />
               <div className="portrait-frame" />
               <div className="portrait-image-wrap">
                 <Image
@@ -194,9 +170,9 @@ const HeroSection = () => {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="portrait-badge absolute px-3 py-1.5 rounded-full bg-[#0a0a0f]/80 backdrop-blur border border-pink-custom/40 text-xs font-medium text-white shadow-xl"
+                className="portrait-badge absolute px-3 py-1.5 rounded-full bg-[#0b1114]/80 backdrop-blur border border-accent/40 text-xs font-medium text-white shadow-xl"
               >
-                <span className="text-pink-custom">●</span> Frontend Developer
+                <span className="text-accent">●</span> Frontend Developer
               </motion.div>
             </div>
           </motion.div>

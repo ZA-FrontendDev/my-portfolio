@@ -24,20 +24,20 @@ const achievementsList = [
     value: "100",
     postfix: "+",
     icon: CodeBracketIcon,
-    color: "from-pink-custom to-purple-custom",
+    color: "from-accent to-accent-soft",
   },
   {
     prefix: "~",
     metric: "Users",
     value: "100,000",
     icon: UsersIcon,
-    color: "from-purple-custom to-blue-500",
+    color: "from-accent-soft to-blue-500",
   },
   {
     metric: "Awards",
     value: "7",
     icon: TrophyIcon,
-    color: "from-amber-400 to-pink-custom",
+    color: "from-amber-400 to-accent",
   },
   {
     metric: "Years",
@@ -63,8 +63,8 @@ const AchievementsSection = () => {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-6 sm:p-8"
       >
-        <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 bg-pink-custom/15 rounded-full blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 bg-purple-custom/15 rounded-full blur-3xl" />
+        <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 bg-accent/15 rounded-full blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 bg-accent-soft/15 rounded-full blur-3xl" />
 
         <div className="relative grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-4">
           {achievementsList.map((achievement, index) => {

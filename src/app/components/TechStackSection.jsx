@@ -12,7 +12,7 @@ const stackGroups = [
   {
     title: "Frontend & Mobile",
     icon: Code2,
-    className: "tech-card-pink",
+    className: "tech-card-teal",
     skills: [
       { name: "React Native / Expo", icon: Smartphone },
       { name: "React.js / Next.js", icon: Atom },
@@ -26,7 +26,7 @@ const stackGroups = [
   {
     title: "APIs & Backend",
     icon: Database,
-    className: "tech-card-purple",
+    className: "tech-card-sky",
     skills: [
       { name: "REST API Integration", icon: Workflow },
       { name: "Convex", icon: Layers },
@@ -40,7 +40,7 @@ const stackGroups = [
   {
     title: "Tools & Workflow",
     icon: Terminal,
-    className: "tech-card-lavender",
+    className: "tech-card-mint",
     skills: [
       { name: "Git / GitHub", icon: GitBranch },
       { name: "EAS Build & Submit", icon: Rocket },

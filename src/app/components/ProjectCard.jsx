@@ -24,10 +24,10 @@ const ProjectCard = ({
     <motion.div
       whileHover={{ y: -8 }}
       transition={{ type: "spring", stiffness: 250, damping: 22 }}
-      className="project-card group relative bg-[#13131a] border border-white/10 rounded-2xl overflow-hidden flex flex-col h-full hover:border-pink-custom/40 transition-colors duration-500"
+      className="project-card group relative bg-[#121c22] border border-white/10 rounded-2xl overflow-hidden flex flex-col h-full hover:border-accent/40 transition-colors duration-500"
     >
       {/* Gradient border glow on hover */}
-      <div className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-pink-custom/30 via-transparent to-purple-custom/30 blur-sm" />
+      <div className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-accent/30 via-transparent to-accent-soft/30 blur-sm" />
 
       {/* Top Image Section */}
       <div
@@ -38,24 +38,24 @@ const ProjectCard = ({
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 bg-[#0a0a0f]/20 group-hover:bg-[#0a0a0f]/0 transition-colors duration-500" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#13131a] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[#0b1114]/20 group-hover:bg-[#0b1114]/0 transition-colors duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#121c22] via-transparent to-transparent" />
 
         {/* Status Badge */}
         {statusText && (
           <div
-            className={`absolute top-3 left-3 px-2.5 py-1 rounded-full flex items-center gap-1.5 z-20 bg-[#0a0a0f]/80 backdrop-blur-md border ${
+            className={`absolute top-3 left-3 px-2.5 py-1 rounded-full flex items-center gap-1.5 z-20 bg-[#0b1114]/80 backdrop-blur-md border ${
               statusType === "live"
                 ? "border-emerald-500/40 text-emerald-400"
-                : "border-purple-500/40 text-purple-400"
+                : "border-sky-500/40 text-sky-400"
             }`}
           >
             <span className="relative flex h-1.5 w-1.5">
               <span className={`absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping ${
-                statusType === "live" ? "bg-emerald-400" : "bg-purple-400"
+                statusType === "live" ? "bg-emerald-400" : "bg-sky-400"
               }`} />
               <span className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
-                statusType === "live" ? "bg-emerald-500" : "bg-purple-500"
+                statusType === "live" ? "bg-emerald-500" : "bg-sky-500"
               }`} />
             </span>
             <span className="text-[11px] font-semibold tracking-wide">{statusText}</span>
@@ -70,7 +70,7 @@ const ProjectCard = ({
                 href={gitUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center h-11 w-11 border rounded-full border-white/25 bg-[#0a0a0f]/85 backdrop-blur-md hover:border-pink-custom hover:bg-pink-custom/80 text-white transition-all"
+                className="flex items-center justify-center h-11 w-11 border rounded-full border-white/25 bg-[#0b1114]/85 backdrop-blur-md hover:border-accent hover:bg-accent/80 text-white transition-all"
                 aria-label="View source code"
               >
                 <CodeBracketIcon className="h-5 w-5" />
@@ -83,7 +83,7 @@ const ProjectCard = ({
                 href={previewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center h-11 w-11 border rounded-full border-white/25 bg-[#0a0a0f]/85 backdrop-blur-md hover:border-pink-custom hover:bg-pink-custom/80 text-white transition-all"
+                className="flex items-center justify-center h-11 w-11 border rounded-full border-white/25 bg-[#0b1114]/85 backdrop-blur-md hover:border-accent hover:bg-accent/80 text-white transition-all"
                 aria-label="Live preview"
               >
                 <EyeIcon className="h-5 w-5" />
@@ -97,13 +97,13 @@ const ProjectCard = ({
       <div className="project-body relative text-white p-6 flex flex-col flex-grow">
         {category && (
           <div className="mb-4">
-            <span className="text-[11px] font-bold tracking-[0.15em] text-purple-300 bg-gradient-to-r from-purple-500/15 to-pink-500/15 border border-purple-500/30 px-3 py-1 rounded-full uppercase">
+            <span className="text-[11px] font-bold tracking-[0.15em] text-sky-300 bg-gradient-to-r from-sky-500/15 to-teal-500/15 border border-sky-500/30 px-3 py-1 rounded-full uppercase">
               {category}
             </span>
           </div>
         )}
 
-        <h5 className="text-xl font-bold mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-pink-custom group-hover:to-purple-custom transition-all">
+        <h5 className="text-xl font-bold mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-accent group-hover:to-accent-soft transition-all">
           {title}
         </h5>
 
@@ -136,7 +136,7 @@ const ProjectCard = ({
           {technologies.map((tech) => (
             <span
               key={tech.name}
-              className="px-2.5 py-1 text-[11px] font-medium text-gray-300 bg-white/[0.04] border border-white/10 rounded-full hover:border-pink-custom/40 hover:text-white transition-colors"
+              className="px-2.5 py-1 text-[11px] font-medium text-gray-300 bg-white/[0.04] border border-white/10 rounded-full hover:border-accent/40 hover:text-white transition-colors"
             >
               {tech.name}
             </span>

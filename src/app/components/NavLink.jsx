@@ -16,7 +16,7 @@ const NavLink = ({ href, title, isActive, onClick }) => {
       {isActive && (
         <motion.span
           layoutId="navbar-pill"
-          className="absolute inset-0 bg-gradient-to-r from-pink-custom/30 to-purple-custom/30 rounded-full border border-pink-custom/40"
+          className="absolute inset-0 bg-gradient-to-r from-accent/30 to-accent-soft/30 rounded-full border border-accent/40"
           transition={{ type: "spring", stiffness: 350, damping: 30 }}
         />
       )}

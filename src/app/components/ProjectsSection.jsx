@@ -218,11 +218,11 @@ const ProjectsSection = () => {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="flex items-center gap-3 mb-10"
       >
-        <span className="text-pink-custom font-mono text-sm">03.</span>
-        <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-custom to-purple-custom">
+        <span className="text-accent font-mono text-sm">03.</span>
+        <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-soft">
           My Projects
         </h2>
-        <span className="flex-1 h-px bg-gradient-to-r from-purple-custom/40 to-transparent ml-2" />
+        <span className="flex-1 h-px bg-gradient-to-r from-accent-soft/40 to-transparent ml-2" />
       </motion.div>
 
       <motion.div

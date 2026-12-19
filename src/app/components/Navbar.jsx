@@ -70,7 +70,7 @@ const Navbar = () => {
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={`portfolio-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-[#0a0a0f]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
+          ? "bg-[#0b1114]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -80,11 +80,11 @@ const Navbar = () => {
           className="group flex items-center gap-2"
           aria-label="Zain Ahsan - Home"
         >
-          <span className="relative flex items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-pink-custom to-purple-custom font-extrabold text-white text-lg shadow-lg shadow-pink-custom/20 group-hover:shadow-pink-custom/40 transition-shadow">
+          <span className="relative flex items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-accent to-accent-soft font-extrabold text-[#0b1114] text-lg shadow-lg shadow-accent/20 group-hover:shadow-accent/40 transition-shadow">
             Z
           </span>
-          <span className="hidden sm:inline-block text-white font-semibold tracking-tight text-lg group-hover:text-pink-custom transition-colors">
-            Zain<span className="text-pink-custom">.</span>
+          <span className="hidden sm:inline-block text-white font-semibold tracking-tight text-lg group-hover:text-accent transition-colors">
+            Zain<span className="text-accent">.</span>
           </span>
         </Link>
 

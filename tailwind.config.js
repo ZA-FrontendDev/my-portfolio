@@ -8,18 +8,17 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        primary: colors.teal,
+        secondary: colors.sky,
+        accent: "#5eead4",
+        "accent-soft": "#7dd3fc",
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
-    },
-    colors: {
-      ...colors,
-      primary: colors.purple,
-      secondary: colors.pink,
-      "pink-custom": "#da2b7c",
-      "purple-custom": "#c27df1",
     },
   },
   plugins: [],

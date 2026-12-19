@@ -1,6 +1,5 @@
 "use client";
 import React, { useTransition, useState, useRef } from "react";
-import Image from "next/image";
 import TabButton from "./TabButton";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 
@@ -39,7 +38,7 @@ const TAB_DATA = [
               ease: [0.16, 1, 0.3, 1],
             }}
             whileHover={{ y: -3, scale: 1.04 }}
-            className="px-4 py-2 rounded-full text-sm font-medium text-gray-200 bg-white/[0.04] border border-white/10 hover:border-pink-custom/50 hover:bg-pink-custom/10 hover:text-white transition-all cursor-default"
+            className="px-4 py-2 rounded-full text-sm font-medium text-gray-200 bg-white/[0.04] border border-white/10 hover:border-accent/50 hover:bg-accent/10 hover:text-white transition-all cursor-default"
           >
             {skill.name}
           </motion.span>
@@ -56,10 +55,10 @@ const TAB_DATA = [
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
-          className="relative pl-6 py-2 border-l-2 border-gradient-to-b from-pink-custom to-purple-custom"
-          style={{ borderImage: "linear-gradient(180deg, #da2b7c, #c27df1) 1" }}
+          className="relative pl-6 py-2 border-l-2 border-gradient-to-b from-accent to-accent-soft"
+          style={{ borderImage: "linear-gradient(180deg, #5eead4, #7dd3fc) 1" }}
         >
-          <span className="absolute -left-[7px] top-3 w-3 h-3 rounded-full bg-gradient-to-br from-pink-custom to-purple-custom shadow-lg shadow-pink-custom/40" />
+          <span className="absolute -left-[7px] top-3 w-3 h-3 rounded-full bg-gradient-to-br from-accent to-accent-soft shadow-lg shadow-accent/40" />
           <h3 className="text-lg sm:text-xl font-semibold text-white">
             Bachelor of Science (B.S.) in Computer Science
           </h3>
@@ -73,9 +72,9 @@ const TAB_DATA = [
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="relative pl-6 py-2 border-l-2"
-          style={{ borderImage: "linear-gradient(180deg, #c27df1, #6d6df1) 1" }}
+          style={{ borderImage: "linear-gradient(180deg, #7dd3fc, #38bdf8) 1" }}
         >
-          <span className="absolute -left-[7px] top-3 w-3 h-3 rounded-full bg-gradient-to-br from-purple-custom to-blue-500 shadow-lg shadow-purple-custom/40" />
+          <span className="absolute -left-[7px] top-3 w-3 h-3 rounded-full bg-gradient-to-br from-accent-soft to-blue-500 shadow-lg shadow-accent-soft/40" />
           <h3 className="text-lg sm:text-xl font-semibold text-white">
             Intermediate in Pre-Engineering
           </h3>
@@ -91,16 +90,16 @@ const TAB_DATA = [
     title: "Certifications",
     id: "certifications",
     content: (
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="grid gap-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           whileHover={{ y: -4 }}
-          className="relative p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-pink-custom/40 transition-all group overflow-hidden"
+          className="relative p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-accent/40 transition-all group overflow-hidden"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-pink-custom/0 to-purple-custom/0 group-hover:from-pink-custom/5 group-hover:to-purple-custom/5 transition-all duration-500" />
-          <div className="relative flex items-center justify-between gap-3">
+          <div className="absolute inset-0 bg-gradient-to-br from-accent/0 to-accent-soft/0 group-hover:from-accent/5 group-hover:to-accent-soft/5 transition-all duration-500" />
+          <div className="relative flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-base sm:text-lg font-semibold text-white">
                 HTML, CSS & PHP
@@ -117,10 +116,10 @@ const TAB_DATA = [
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           whileHover={{ y: -4 }}
-          className="relative p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-purple-custom/40 transition-all group overflow-hidden"
+          className="relative p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-accent-soft/40 transition-all group overflow-hidden"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-pink-custom/0 to-purple-custom/0 group-hover:from-pink-custom/5 group-hover:to-purple-custom/5 transition-all duration-500" />
-          <div className="relative flex items-center justify-between gap-3">
+          <div className="absolute inset-0 bg-gradient-to-br from-accent/0 to-accent-soft/0 group-hover:from-accent/5 group-hover:to-accent-soft/5 transition-all duration-500" />
+          <div className="relative flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-base sm:text-lg font-semibold text-white">
                 Web Development Bootcamp
@@ -139,7 +138,7 @@ const TAB_DATA = [
 
 const AboutSection = () => {
   const [tab, setTab] = useState("skills");
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -157,39 +156,20 @@ const AboutSection = () => {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="flex items-center gap-3 mb-10">
-          <span className="text-pink-custom font-mono text-sm">01.</span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-custom to-purple-custom">
+          <span className="text-accent font-mono text-sm">01.</span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-soft">
             About Me
           </h2>
-          <span className="flex-1 h-px bg-gradient-to-r from-purple-custom/40 to-transparent ml-2" />
+          <span className="flex-1 h-px bg-gradient-to-r from-accent-soft/40 to-transparent ml-2" />
         </div>
       </motion.div>
 
-      <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="relative group"
-        >
-          <div className="absolute -inset-3 bg-gradient-to-br from-pink-custom/30 to-purple-custom/30 rounded-2xl blur-2xl opacity-40 group-hover:opacity-60 transition-opacity" />
-          <div className="relative overflow-hidden rounded-2xl border border-white/10">
-            <Image
-              src="/images/about-image.png"
-              width={635}
-              height={500}
-              alt="About me image"
-              className="rounded-2xl transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/60 via-transparent to-transparent" />
-          </div>
-        </motion.div>
-
+      <div className="about-layout">
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col h-full"
+          className="about-intro"
         >
           <p className="text-[#c9d1d9] text-base lg:text-lg leading-relaxed mb-5">
             I&apos;m a Frontend Developer specializing in building responsive
@@ -208,8 +188,15 @@ const AboutSection = () => {
             frontend and backend technologies, enabling me to design and deliver
             scalable, high-quality full-stack solutions.
           </p>
+        </motion.div>
 
-          <div className="flex flex-row flex-wrap gap-1 mt-8 p-1 rounded-full bg-white/[0.04] border border-white/10 w-fit">
+        <motion.div
+          className="about-details"
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="about-tabs flex flex-row flex-wrap gap-1 p-1 rounded-full bg-white/[0.04] border border-white/10 w-fit">
             <TabButton
               selectTab={() => handleTabChange("skills")}
               active={tab === "skills"}
